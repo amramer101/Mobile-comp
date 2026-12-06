@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../widgets/placeholder_screen.dart';
 
 /// PLACEHOLDER - Member 2 (Realtime Database) replaces this.
-/// Keep the class name `AnnouncementsScreen`.
 class AnnouncementsScreen extends StatelessWidget {
   const AnnouncementsScreen({super.key});
 
