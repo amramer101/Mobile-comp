@@ -1,15 +1,29 @@
 import 'package:flutter/material.dart';
+
 import '../navigation/app_tabs.dart';
+import '../services/auth_service.dart';
+import '../services/profile_service.dart';
+
 import 'announcements_screen.dart';
 import 'campus_info_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 import 'schedule_screen.dart';
 
-/// The main app frame: 5 tabs with a Material 3 bottom NavigationBar.
-/// Each tab screen has its own Scaffold/AppBar, and IndexedStack keeps each tab's state alive.
 class MainShell extends StatefulWidget {
-  const MainShell({super.key, this.initialIndex = AppTabs.home});
+  final String uid;
+  final String userEmail;
+  final AuthServiceBase authService;
+  final ProfileServiceBase profileService;
+
+  const MainShell({
+    super.key,
+    this.initialIndex = AppTabs.home,
+    required this.uid,
+    required this.userEmail,
+    required this.authService,
+    required this.profileService,
+  });
 
   final int initialIndex;
 
@@ -20,7 +34,9 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   late int _index = widget.initialIndex;
 
-  void _go(int index) => setState(() => _index = index);
+  void _go(int index) {
+    setState(() => _index = index);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,12 +45,22 @@ class _MainShellState extends State<MainShell> {
         index: _index,
         children: [
           HomeScreen(onNavigate: _go),
+
           const ScheduleScreen(),
+
           const AnnouncementsScreen(),
+
           const CampusInfoScreen(),
-          const ProfileScreen(),
+
+          ProfileScreen(
+            uid: widget.uid,
+            fallbackEmail: widget.userEmail,
+            authService: widget.authService,
+            profileService: widget.profileService,
+          ),
         ],
       ),
+
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: _go,
