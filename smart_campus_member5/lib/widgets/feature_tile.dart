@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Colourful quick-access tile. 
 class FeatureTile extends StatelessWidget {
   const FeatureTile({
     super.key,
@@ -21,16 +20,12 @@ class FeatureTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final isDark = cs.brightness == Brightness.dark;
 
-    // Soft tinted background + readable text from the theme.
+  
     final background = Color.alphaBlend(
-      accent.withValues(alpha: isDark ? 0.22 : 0.12),
+      accent.withValues(alpha: 0.12),
       cs.surface,
     );
-    final iconColor = isDark
-        ? HSLColor.fromColor(accent).withLightness(0.78).toColor()
-        : accent;
 
     return Material(
       color: background,
@@ -43,14 +38,15 @@ class FeatureTile extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
+            
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: iconColor.withValues(alpha: 0.16),
+                  color: accent.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(icon, color: iconColor, size: 28),
+                child: Icon(icon, color: accent, size: 28),
               ),
               const SizedBox(height: 14),
               Text(title, style: text.titleMedium),
