@@ -5,8 +5,7 @@ import '../widgets/feature_tile.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.onNavigate});
-
-  /// Switches the bottom-bar tab (provided by MainShell).
+  
   final ValueChanged<int> onNavigate;
 
   static const _days = [
@@ -40,7 +39,6 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _QuickAccess(onNavigate: onNavigate),
           const SizedBox(height: 24),
-          const _OfflineNote(),
         ],
       ),
     );
@@ -71,7 +69,6 @@ class _Banner extends StatelessWidget {
         children: [
           Icon(Icons.school_rounded, size: 36, color: cs.onPrimary),
           const SizedBox(height: 14),
-          // TODO(Member 1): show the signed-in user's name here.
           Text(
             'Welcome back',
             style: text.headlineSmall?.copyWith(color: cs.onPrimary),
@@ -121,8 +118,6 @@ class _QuickAccess extends StatelessWidget {
       ),
     ];
 
-    // Two columns on normal screens, one column when the font is enlarged or
-    // the screen is narrow, so text always has room to grow.
     return LayoutBuilder(
       builder: (context, constraints) {
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
@@ -143,32 +138,3 @@ class _QuickAccess extends StatelessWidget {
   }
 }
 
-class _OfflineNote extends StatelessWidget {
-  const _OfflineNote();
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.airplanemode_active_rounded, color: cs.secondary),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                'Your class schedule is saved on this device, so it keeps '
-                'working even without an internet connection.',
-                style: text.bodyMedium,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
