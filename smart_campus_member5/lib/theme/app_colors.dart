@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Central colour palette for the Smart Campus app.
+// Central colour palette for the app.
 class AppColors {
   AppColors._();
 
